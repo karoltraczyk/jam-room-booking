@@ -1,4 +1,6 @@
+using System.Text.Json.Serialization;
 using JamRoomBooking.Api.Data;
+using JamRoomBooking.Api.Features.Rooms;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,6 +13,10 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connect
 // Reports Healthy only when the API can open a connection to PostgreSQL.
 builder.Services.AddHealthChecks().AddDbContextCheck<AppDbContext>();
 
+// Enums as names in JSON ("Monday" instead of 1): readable and stable if the enum is reordered.
+builder.Services.ConfigureHttpJsonOptions(options =>
+    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+
 var app = builder.Build();
 
 // Bring the database schema up to date before serving requests. Simple and enough for
@@ -22,5 +28,6 @@ await using (var scope = app.Services.CreateAsyncScope())
 }
 
 app.MapHealthChecks("/health");
+app.MapRoomEndpoints();
 
 app.Run();
