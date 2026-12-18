@@ -13,6 +13,14 @@ builder.Services.AddHealthChecks().AddDbContextCheck<AppDbContext>();
 
 var app = builder.Build();
 
+// Bring the database schema up to date before serving requests. Simple and enough for
+// Docker Compose, tests and a single-instance demo; a multi-instance production setup
+// would run migrations as a separate deployment step (e.g. an EF Core migration bundle).
+await using (var scope = app.Services.CreateAsyncScope())
+{
+    await scope.ServiceProvider.GetRequiredService<AppDbContext>().Database.MigrateAsync();
+}
+
 app.MapHealthChecks("/health");
 
 app.Run();
