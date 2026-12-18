@@ -17,6 +17,10 @@ builder.Services.AddHealthChecks().AddDbContextCheck<AppDbContext>();
 builder.Services.ConfigureHttpJsonOptions(options =>
     options.SerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 
+// Built-in minimal API validation (.NET 10): checks DataAnnotations and IValidatableObject
+// on request types and returns 400 ValidationProblem before the endpoint runs.
+builder.Services.AddValidation();
+
 var app = builder.Build();
 
 // Bring the database schema up to date before serving requests. Simple and enough for
