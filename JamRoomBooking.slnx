@@ -2,4 +2,7 @@
   <Folder Name="/src/">
     <Project Path="src/JamRoomBooking.Api/JamRoomBooking.Api.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/JamRoomBooking.IntegrationTests/JamRoomBooking.IntegrationTests.csproj" />
+  </Folder>
 </Solution>
