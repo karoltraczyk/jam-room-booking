@@ -1,0 +1,11 @@
+<Project>
+  <!-- Central Package Management: every NuGet version is set here, once.
+       EF Core and ASP.NET Core packages stay on 10.x to match the .NET 10 LTS target. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Version="10.0.16" />
+    <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+  </ItemGroup>
+</Project>
