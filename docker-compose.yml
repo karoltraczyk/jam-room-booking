@@ -1,0 +1,33 @@
+# Local development stack: `docker compose up --build` starts the API and PostgreSQL.
+# The default password is for local use only; override it with POSTGRES_PASSWORD.
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: jam_room_booking
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      - "5432:5432"
+    volumes:
+      # PostgreSQL 18+ images keep data under /var/lib/postgresql (not .../data).
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d jam_room_booking"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    environment:
+      ConnectionStrings__Database: "Host=db;Port=5432;Database=jam_room_booking;Username=postgres;Password=${POSTGRES_PASSWORD:-postgres}"
+    ports:
+      - "8080:8080"
+    depends_on:
+      db:
+        # Start the API only after PostgreSQL accepts connections.
+        condition: service_healthy
+
+volumes:
+  db-data:
